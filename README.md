@@ -1,4 +1,3 @@
-```md
 # Odoo Hackathon 2026 🚀
 
 > Official repository for our team's submission to the **Odoo Hackathon 2026 – Virtual Round**.
@@ -9,10 +8,10 @@ This repository contains the source code, documentation, and resources for our O
 
 ## 👥 Team
 
-- **Team Leader:** Your Name
-- Member 2
-- Member 3
-- Member 4
+- **Team Leader:** Sujal Prajapati
+- Devang Patel
+- Shikha Shah
+- Shlok Stampwala
 
 ## 🧩 Problem Statement
 
@@ -32,8 +31,8 @@ This repository contains the source code, documentation, and resources for our O
 ```
 
 .
-├── frontend/
-├── backend/
+├── client/
+├── server/
 ├── docs/
 ├── assets/
 ├── .gitignore
@@ -46,13 +45,13 @@ This repository contains the source code, documentation, and resources for our O
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/odoo-hackathon-2026.git
+git clone https://github.com/Sujal140607/odoo-hackathon-2026.git
 ````
 
 ### Frontend
 
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
 ```
@@ -60,7 +59,7 @@ npm run dev
 ### Backend
 
 ```bash
-cd backend
+cd server
 npm install
 npm run dev
 ```
@@ -84,5 +83,3 @@ ui: add dashboard layout
 
 This repository is created solely for participation in **Odoo Hackathon 2026**.
 
-```
-```
