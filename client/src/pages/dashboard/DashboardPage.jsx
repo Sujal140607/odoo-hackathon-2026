@@ -30,6 +30,7 @@ import AnalyticsDashboard from "../../components/AnalyticsDashboard";
 import DriverManagement from "../../components/DriverManagement";
 import SafetyDashboard from "../../components/SafetyDashboard";
 import TripDispatcherPage from "../TripDispatcherPage";
+import SettingsPage from "../../components/SettingsPage";
 
 // nav items
 const navItems = [
@@ -762,6 +763,10 @@ const DashboardPage = ({ tab = "dashboard" }) => {
         ) : activeTab === "safety" ? (
           <div className="flex-1 overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)] p-6 md:p-8">
             <SafetyDashboard onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
+          </div>
+        ) : activeTab === "settings" ? (
+          <div className="flex-1 overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)] p-6 md:p-8">
+            <SettingsPage />
           </div>
         ) : (
           /* ── Coming Soon tabs default layout ── */
