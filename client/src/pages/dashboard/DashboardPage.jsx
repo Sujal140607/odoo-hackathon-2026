@@ -545,60 +545,60 @@ const DashboardPage = ({ tab = "dashboard" }) => {
             {/* ── Statistics Cards Grid ── */}
             <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
               {/* Card 1: Active Vehicles */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500 group-hover:shadow-[0_0_8px_rgba(59,130,246,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Active Vehicles</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{stats.activeVehicles}</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Active Vehicles</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{stats.activeVehicles}</span>
               </div>
 
               {/* Card 2: Available Vehicles */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-500 group-hover:shadow-[0_0_8px_rgba(16,185,129,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Available Vehicles</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{stats.availableVehicles}</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Available Vehicles</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{stats.availableVehicles}</span>
               </div>
 
               {/* Card 3: Vehicles in Maintenance */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-orange-500 group-hover:shadow-[0_0_8px_rgba(249,115,22,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Vehicles in Maint.</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{String(stats.maintenanceVehicles).padStart(2, "0")}</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Vehicles in Maint.</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{String(stats.maintenanceVehicles).padStart(2, "0")}</span>
               </div>
 
               {/* Card 4: Active Trips */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-cyan-500 group-hover:shadow-[0_0_8px_rgba(6,182,212,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Active Trips</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{stats.activeTrips}</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Active Trips</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{stats.activeTrips}</span>
               </div>
 
               {/* Card 5: Pending Trips */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-500 group-hover:shadow-[0_0_8px_rgba(99,102,241,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Pending Trips</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{String(stats.pendingTrips).padStart(2, "0")}</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Pending Trips</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{String(stats.pendingTrips).padStart(2, "0")}</span>
               </div>
 
               {/* Card 6: Drivers on Duty */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-sky-500 group-hover:shadow-[0_0_8px_rgba(14,165,233,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Drivers on Duty</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{stats.driversOnDuty}</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Drivers on Duty</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{stats.driversOnDuty}</span>
               </div>
 
               {/* Card 7: Fleet Utilization */}
-              <div className="bg-[#121217] rounded-xl border border-zinc-800/80 p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-zinc-700/60 hover:bg-[#15151e] transition-all duration-300 col-span-2 md:col-span-1">
+              <div className="bg-[var(--bg-card)] rounded-xl border border-[var(--border)] p-4 relative overflow-hidden flex flex-col justify-between min-h-[96px] group hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] transition-all duration-300 col-span-2 md:col-span-1">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-emerald-500 group-hover:shadow-[0_0_8px_rgba(16,185,129,0.5)] transition-all" />
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider pl-1.5">Fleet Utilization</span>
-                <span className="text-3xl font-extrabold text-white pl-1.5 mt-2 leading-none">{stats.fleetUtilization}%</span>
+                <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider pl-1.5">Fleet Utilization</span>
+                <span className="text-3xl font-extrabold text-[var(--text-primary)] pl-1.5 mt-2 leading-none">{stats.fleetUtilization}%</span>
               </div>
             </div>
 
             {/* ── Main Dashboard Content Split ── */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              
+
               {/* Recent Trips Table Panel (Left 2 cols) */}
-              <div className="lg:col-span-2 bg-[#121217] rounded-2xl border border-zinc-800/80 p-6 flex flex-col shadow-xl">
+              <div className="lg:col-span-2 bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] p-6 flex flex-col shadow-xl">
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
                     Recent Trips
@@ -669,7 +669,7 @@ const DashboardPage = ({ tab = "dashboard" }) => {
               </div>
 
               {/* Vehicle Status Progress Bars Panel (Right 1 col) */}
-              <div className="bg-[#121217] rounded-2xl border border-zinc-800/80 p-6 flex flex-col justify-between shadow-xl">
+              <div className="bg-[var(--bg-card)] rounded-2xl border border-[var(--border)] p-6 flex flex-col justify-between shadow-xl">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
@@ -748,28 +748,28 @@ const DashboardPage = ({ tab = "dashboard" }) => {
             </div>
           </div>
         ) : activeTab === "drivers" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+          <div className="flex-1 overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)] p-6 md:p-8">
             <DriverManagement onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
           </div>
         ) : activeTab === "trips" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+          <div className="flex-1 overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)] p-6 md:p-8">
             <TripDispatcherPage />
           </div>
         ) : activeTab === "analytics" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+          <div className="flex-1 overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)] p-6 md:p-8">
             <AnalyticsDashboard onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
           </div>
         ) : activeTab === "safety" ? (
-          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+          <div className="flex-1 overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)] p-6 md:p-8">
             <SafetyDashboard onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
           </div>
         ) : (
           /* ── Coming Soon tabs default layout ── */
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#0a0a0f]">
-            <div className="w-16 h-16 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-amber-500 mb-4 animate-bounce">
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[var(--bg-base)]">
+            <div className="w-16 h-16 rounded-full bg-[var(--bg-input)] border border-[var(--border)] flex items-center justify-center text-amber-500 mb-4 animate-bounce">
               <Compass size={28} />
             </div>
-            <h2 className="text-lg font-bold text-white mb-2">
+            <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">
               {navItems.find((n) => n.id === activeTab)?.label || "Module"} View
             </h2>
             <p className="text-zinc-500 max-w-sm text-sm leading-relaxed mb-6">
