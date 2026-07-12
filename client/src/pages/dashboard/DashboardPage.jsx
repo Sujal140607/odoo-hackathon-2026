@@ -116,7 +116,7 @@ const DashboardPage = ({ tab = "dashboard" }) => {
     }
     switch (role) {
       case 'FLEET_MANAGER':
-        return ['dashboard', 'fleet', 'maintenance', 'analytics', 'settings'];
+        return ['dashboard', 'fleet', 'drivers', 'trips', 'safety', 'maintenance', 'fuel', 'analytics', 'settings'];
       case 'DRIVER':
         return ['dashboard', 'trips', 'settings'];
       case 'SAFETY_OFFICER':
