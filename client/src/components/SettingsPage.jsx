@@ -82,7 +82,7 @@ const SettingsPage = () => {
           <button
             type="submit"
             disabled={isSaving}
-            className="h-11 px-6 bg-blue-650 hover:bg-blue-750 text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+            className="h-11 px-6 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] cursor-pointer"
           >
             <Save size={16} />
             {isSaving ? "Saving..." : "Save changes"}
