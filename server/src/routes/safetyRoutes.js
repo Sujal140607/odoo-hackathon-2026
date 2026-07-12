@@ -91,9 +91,10 @@ router.get("/suspended", async (req, res) => {
       where: {
         status: "SUSPENDED"
       },
-      orderBy: { name: "asc" }
+      orderBy: { fullName: "asc" }
     });
     res.json(drivers);
+
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch suspended drivers", details: error.message });
   }
