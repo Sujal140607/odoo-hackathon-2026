@@ -4,7 +4,7 @@ dotenv.config();
 
 const requiredEnvVars = [
   "PORT",
-  "MONGO_URI",
+  "DATABASE_URL",
   "JWT_SECRET",
 ];
 
@@ -16,9 +16,10 @@ requiredEnvVars.forEach((key) => {
 
 const config = {
   port: process.env.PORT,
-  mongoURI: process.env.MONGO_URI,
+  databaseURL: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
   nodeEnv: process.env.NODE_ENV || "development",
 };
+
 
 export default config;

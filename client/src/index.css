@@ -1,1 +1,19 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-primary: #57344f;
+  --color-primary-light: #875a7b;
+  --color-primary-container: #714b67;
+  --color-accent-teal: #017e84;
+  --color-background-custom: #f7f9ff;
+  --color-surface-container-low: #f1f4f9;
+  --color-surface-container: #ebeef3;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-primary: #ffffff;
+}
+
+body {
+  background-color: var(--color-background-custom);
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, sans-serif;
+}

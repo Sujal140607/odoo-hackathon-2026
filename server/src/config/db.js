@@ -1,15 +1,5 @@
-import mongoose from "mongoose";
-import config from "./config.js";
+import { PrismaClient } from "@prisma/client";
 
-const connectDB = async () => {
-  try {
-    await mongoose.connect(config.mongoURI);
-    console.log("MongoDB Connected");
-  } catch (error) {
-    console.error("MongoDB Connection Failed");
-    console.error(error.message);
-    process.exit(1);
-  }
-};
+const prisma = new PrismaClient();
 
-export default connectDB;
+export default prisma;
