@@ -66,12 +66,69 @@ const AppRouter = () => {
 
         {/* ----------------------------------------
             Protected Routes (Authenticated Only)
+            All sub-modules map to DashboardPage with correct props
         ---------------------------------------- */}
         <Route
           path="/dashboard"
           element={
             <ProtectedRoute>
-              <DashboardPage />
+              <DashboardPage tab="dashboard" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/drivers"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="drivers" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/trips"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="trips" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/analytics"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="analytics" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/safety"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="safety" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/fleet"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="fleet" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/maintenance"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="maintenance" />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <DashboardPage tab="settings" />
             </ProtectedRoute>
           }
         />

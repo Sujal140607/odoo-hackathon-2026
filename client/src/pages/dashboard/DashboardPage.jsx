@@ -23,12 +23,19 @@ import {
 import useAuthStore from "../../stores/useAuthStore";
 import toast from "react-hot-toast";
 
+// Feature imports
+import AnalyticsDashboard from "../../components/AnalyticsDashboard";
+import DriverManagement from "../../components/DriverManagement";
+import SafetyDashboard from "../../components/SafetyDashboard";
+import TripDispatcherPage from "../TripDispatcherPage";
+
 // nav items
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "fleet", label: "Fleet", icon: Truck },
   { id: "drivers", label: "Drivers", icon: Users },
   { id: "trips", label: "Trips", icon: Route },
+  { id: "safety", label: "Safety & Compliance", icon: AlertTriangle },
   { id: "maintenance", label: "Maintenance", icon: Wrench },
   { id: "fuel", label: "Fuel & Expenses", icon: Droplet },
   { id: "analytics", label: "Analytics", icon: BarChart3 },
@@ -46,13 +53,17 @@ const initialTrips = [
   { id: "TR008", tripNumber: "TR008", vehicle: "MINI-03", driver: "Li", status: "Draft", eta: "Awaiting vehicle", type: "Mini", region: "East" }
 ];
 
-const DashboardPage = () => {
+const DashboardPage = ({ tab = "dashboard" }) => {
   const navigate = useNavigate();
   const { user, logout } = useAuthStore();
   const displayName = user?.fullName || "Raven K.";
   const userInitials = displayName.split(" ").map(n => n[0]).join("").toUpperCase();
 
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState(tab);
+
+  useEffect(() => {
+    setActiveTab(tab);
+  }, [tab]);
   const [trips, setTrips] = useState(initialTrips);
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState({
@@ -211,10 +222,7 @@ const DashboardPage = () => {
                 <button
                   key={item.id}
                   onClick={() => {
-                    setActiveTab(item.id);
-                    if (item.id !== "dashboard") {
-                      toast(`Opened ${item.label} view (Demo)`, { icon: "⚙️" });
-                    }
+                    navigate("/" + item.id);
                   }}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-medium transition-all duration-200 group relative ${
                     isActive
@@ -667,6 +675,22 @@ const DashboardPage = () => {
 
             </div>
           </div>
+        ) : activeTab === "drivers" ? (
+          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+            <DriverManagement onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
+          </div>
+        ) : activeTab === "trips" ? (
+          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+            <TripDispatcherPage />
+          </div>
+        ) : activeTab === "analytics" ? (
+          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+            <AnalyticsDashboard onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
+          </div>
+        ) : activeTab === "safety" ? (
+          <div className="flex-1 overflow-y-auto bg-[#0d0d12] text-zinc-150 p-6 md:p-8 theme-dark-override">
+            <SafetyDashboard onError={(msg) => toast.error(msg)} onSuccess={(msg) => toast.success(msg)} />
+          </div>
         ) : (
           /* ── Coming Soon tabs default layout ── */
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#0a0a0f]">
@@ -674,13 +698,13 @@ const DashboardPage = () => {
               <Compass size={28} />
             </div>
             <h2 className="text-lg font-bold text-white mb-2">
-              {navItems.find((n) => n.id === activeTab)?.label} View
+              {navItems.find((n) => n.id === activeTab)?.label || "Module"} View
             </h2>
             <p className="text-zinc-500 max-w-sm text-sm leading-relaxed mb-6">
               This module displays live fleet records and integrates with your MySQL backend services.
             </p>
             <button
-              onClick={() => setActiveTab("dashboard")}
+              onClick={() => navigate("/dashboard")}
               className="h-9 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-amber-400 transition-all cursor-pointer"
             >
               Return to Dashboard
