@@ -287,7 +287,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "F:\\cohort 2.0\\Projects\\Odoo-Hackathon-2026\\server\\src\\generated\\client",
+      "value": "D:\\Hackathons\\Odoo_2026\\New\\odoo-hackathon-2026\\server\\src\\generated\\client",
       "fromEnvVar": null
     },
     "config": {
@@ -301,7 +301,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "F:\\cohort 2.0\\Projects\\Odoo-Hackathon-2026\\server\\prisma\\schema.prisma",
+    "sourceFilePath": "D:\\Hackathons\\Odoo_2026\\New\\odoo-hackathon-2026\\server\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
