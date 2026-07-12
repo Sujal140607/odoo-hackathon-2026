@@ -39,7 +39,7 @@ const Input = forwardRef(
               <LeftIcon
                 size={18}
                 className={`transition-colors duration-200 ${
-                  isFocused ? "text-primary-500" : "text-secondary-400"
+                  isFocused ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
                 }`}
               />
             </div>

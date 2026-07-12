@@ -45,7 +45,7 @@ const PasswordInput = forwardRef(
               <LeftIcon
                 size={18}
                 className={`transition-colors duration-200 ${
-                  isFocused ? "text-primary-500" : "text-secondary-400"
+                  isFocused ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
                 }`}
               />
             </div>
@@ -82,9 +82,9 @@ const PasswordInput = forwardRef(
             onClick={togglePassword}
             className={`absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg transition-all duration-200 ${
               showPassword
-                ? "text-primary-500 bg-primary-50"
-                : "text-secondary-400 hover:text-secondary-600 hover:bg-secondary-100"
-            } focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300`}
+                ? "text-[var(--accent)] bg-amber-500/10"
+                : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]"
+            } focus:outline-none`}
             tabIndex={-1}
             aria-label={showPassword ? "Hide password" : "Show password"}
             aria-pressed={showPassword}
