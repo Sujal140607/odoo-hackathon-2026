@@ -135,6 +135,109 @@
 html, body, #root {
   height: 100%;
   font-family: 'Inter', system-ui, sans-serif;
+}
+/* ============================================================
+   TransitOps — Global Design System
+   Light theme with purple sidebar and teal accents
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+:root {
+  /* Background layers */
+  --bg-base: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9fafb;
+  --bg-input: #ffffff;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Sidebar Theme */
+  --sidebar-bg: #56334a;
+  --sidebar-text: #ffffff;
+  --sidebar-text-muted: rgba(255,255,255,0.7);
+  --sidebar-active-bg: rgba(255,255,255,0.1);
+  --sidebar-active-border: #4ee1ce; /* Cyan/Teal border on active tab */
+
+  /* Brand accent (Teal for buttons and highlights) */
+  --accent: #118b82;
+  --accent-light: #14a499;
+  --accent-dark: #0d7068;
+  --accent-muted: rgba(17, 139, 130, 0.1);
+
+  /* Text */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+
+  /* Status badge colors - pill style based on reference */
+  --status-available-bg: #e6f6ec;
+  --status-available-text: #22c55e;
+  --status-available-border: #d1fae5;
+
+  --status-ontrip-bg: #eff6ff;
+  --status-ontrip-text: #3b82f6;
+  --status-ontrip-border: #dbeafe;
+
+  --status-dispatched-bg: #eff6ff;
+  --status-dispatched-text: #3b82f6;
+  --status-dispatched-border: #dbeafe;
+
+  --status-offduty-bg: #f3f4f6;
+  --status-offduty-text: #6b7280;
+  --status-offduty-border: #e5e7eb;
+
+  --status-draft-bg: #f3f4f6;
+  --status-draft-text: #6b7280;
+  --status-draft-border: #e5e7eb;
+
+  --status-suspended-bg: #fff7ed;
+  --status-suspended-text: #f97316;
+  --status-suspended-border: #ffedd5;
+  
+  /* e.g. MAINTENANCE status in the screenshot is orange/yellowish */
+  --status-cancelled-bg: #fef2f2;
+  --status-cancelled-text: #ef4444;
+  --status-cancelled-border: #fee2e2;
+
+  --status-completed-bg: #e6f6ec;
+  --status-completed-text: #22c55e;
+  --status-completed-border: #d1fae5;
+
+  /* Borders */
+  --border: #e2e8f0;
+  --border-focus: var(--accent);
+
+  /* Error */
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --error-text: #ef4444;
+
+  /* Safety score colors */
+  --safety-high: #22c55e;
+  --safety-mid: #f59e0b;
+  --safety-low: #ef4444;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-accent: 0 0 0 2px rgba(17, 139, 130, 0.3);
+
+  /* Spacing & Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --sidebar-width: 240px; /* Slightly wider */
+}
+
+/* ---- Base Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg-base);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
@@ -953,304 +1056,3 @@ select.form-control option {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-/* ============================================================
-   Custom Dark Theme Overrides for Hardcoded Light Components
-   ============================================================ */
-.theme-dark-override {
-  background-color: #0d0d12 !important;
-  color: #e4e4e7 !important;
-}
-.theme-dark-override .bg-white {
-  background-color: #121217 !important;
-}
-.theme-dark-override .border-zinc-200 {
-  border-color: #272733 !important;
-}
-.theme-dark-override .text-zinc-950 {
-  color: #ffffff !important;
-}
-.theme-dark-override .text-zinc-900 {
-  color: #f4f4f5 !important;
-}
-.theme-dark-override .text-zinc-800 {
-  color: #e4e4e7 !important;
-}
-.theme-dark-override .text-zinc-750,
-.theme-dark-override .text-zinc-700 {
-  color: #d4d4d8 !important;
-}
-.theme-dark-override .text-zinc-650,
-.theme-dark-override .text-zinc-600 {
-  color: #a1a1aa !important;
-}
-.theme-dark-override .text-zinc-500,
-.theme-dark-override .text-zinc-450 {
-  color: #71717a !important;
-}
-.theme-dark-override .bg-zinc-50 {
-  background-color: #1a1a24 !important;
-}
-.theme-dark-override .bg-zinc-50\/50 {
-  background-color: #15151f !important;
-}
-.theme-dark-override .border-zinc-250 {
-  border-color: #272733 !important;
-}
-.theme-dark-override .border-zinc-150 {
-  border-color: #20202b !important;
-}
-.theme-dark-override .divide-zinc-150 > :not([hidden]) ~ :not([hidden]),
-.theme-dark-override .divide-zinc-200 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #20202b !important;
-}
-.theme-dark-override .hover\:bg-zinc-50\/50:hover {
-  background-color: #161622 !important;
-}
-.theme-dark-override .hover\:bg-zinc-50:hover {
-  background-color: #161622 !important;
-}
-.theme-dark-override input,
-.theme-dark-override select,
-.theme-dark-override textarea {
-  background-color: #181822 !important;
-  border-color: #272733 !important;
-  color: #ffffff !important;
-}
-.theme-dark-override input::placeholder {
-  color: #52525b !important;
-}
-.theme-dark-override button.p-2\.5.bg-white {
-  background-color: #1c1c27 !important;
-  border-color: #272733 !important;
-  color: #a1a1aa !important;
-}
-.theme-dark-override button.p-2\.5.bg-white:hover {
-  background-color: #252535 !important;
-  color: #ffffff !important;
-}
-.theme-dark-override .bg-rose-50 {
-  background-color: rgba(244, 63, 94, 0.1) !important;
-}
-.theme-dark-override .text-rose-700,
-.theme-dark-override .text-rose-600 {
-  color: #fb7185 !important;
-}
-.theme-dark-override .bg-emerald-50 {
-  background-color: rgba(16, 185, 129, 0.1) !important;
-}
-.theme-dark-override .text-emerald-700 {
-  color: #34d399 !important;
-}
-.theme-dark-override .bg-blue-50 {
-  background-color: rgba(59, 130, 246, 0.1) !important;
-}
-.theme-dark-override .text-blue-700 {
-  color: #60a5fa !important;
-}
-.theme-dark-override .bg-amber-50 {
-  background-color: rgba(245, 158, 11, 0.1) !important;
-}
-.theme-dark-override .text-amber-650 {
-  color: #fbbf24 !important;
-}
-.theme-dark-override .window-dropdown {
-  background-color: #181822 !important;
-  border-color: #272733 !important;
-}
-.theme-dark-override .window-dropdown button:hover {
-  background-color: #222230 !important;
-}
-.theme-dark-override svg.bg-zinc-50\/50 {
-  background-color: #14141d !important;
-  border-color: #20202b !important;
-}
-.theme-dark-override svg text {
-  fill: #a1a1aa !important;
-}
-.theme-dark-override svg line {
-  stroke: #22222f !important;
-}
-.theme-dark-override svg text[fill="#27272a"] {
-  fill: #ffffff !important;
-}
-
-/* ============================================================
-   Enterprise Authentication Views Styling
-   ============================================================ */
-.btn-auth {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  height: 50px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  border-radius: var(--radius-md);
-  border: none;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  background: var(--color-primary-500);
-  color: #fff;
-}
-
-.btn-auth:hover:not(:disabled) {
-  background: var(--color-primary-600);
-  box-shadow: 0 4px 16px rgba(113, 75, 103, 0.35);
-  transform: translateY(-1px);
-}
-
-.btn-auth:active:not(:disabled) {
-  background: var(--color-primary-700);
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(113, 75, 103, 0.2);
-}
-
-.btn-auth:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.btn-auth:focus-visible {
-  outline: 2px solid var(--color-primary-500);
-  outline-offset: 2px;
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: var(--radius-xl);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.02),
-    0 1px 2px rgba(0, 0, 0, 0.03),
-    0 4px 12px rgba(0, 0, 0, 0.04),
-    0 16px 40px rgba(0, 0, 0, 0.07),
-    0 32px 64px rgba(0, 0, 0, 0.04);
-}
-
-.dot-pattern {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.feature-card {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--radius-md);
-  padding: 14px 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.feature-card:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateX(4px);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.feature-card-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.feature-card-text {
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
-  letter-spacing: 0.01em;
-}
-
-.feature-card-desc {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
-  margin-top: 2px;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  15%, 45%, 75% { transform: translateX(-4px); }
-  30%, 60%, 90% { transform: translateX(4px); }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.4s ease forwards;
-}
-
-.animate-shake {
-  animation: shake 0.4s ease;
-}
-
-.stagger-item {
-  opacity: 0;
-}
-
-.error-banner {
-  animation: fadeInUp 0.3s ease forwards;
-  border-left: 3px solid var(--color-danger);
-}
-
-/* ============================================================
-   Custom Overrides: Force Login & Sign Up Forms text to Black
-   ============================================================ */
-.input-auth {
-  width: 100%;
-  height: 48px;
-  padding: 0 16px;
-  font-size: 15px;
-  color: #000000 !important; /* Black typed text */
-  background-color: #ffffff !important; /* White background */
-  border: 1.5px solid #ced4da !important;
-  border-radius: 12px !important;
-  outline: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.input-auth::placeholder {
-  color: #adb5bd !important;
-}
-
-.input-auth:focus {
-  border-color: #714b67 !important;
-  box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-  background-color: #ffffff !important;
-}
-
-/* Force all text labels in auth card to black */
-.glass-card label {
-  color: #000000 !important;
-  font-weight: 600 !important;
-}
-
-.glass-card h2 {
-  color: #000000 !important;
-}
-
-.glass-card p.text-secondary-500 {
-  color: #495057 !important;
-}
-
-.glass-card span.text-secondary-500 {
-  color: #495057 !important;
-}
-
