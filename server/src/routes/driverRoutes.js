@@ -1,36 +1,25 @@
-import express from "express";
+import { Router } from "express";
 import prisma from "../config/db.js";
+import {
+  getDrivers,
+  getEligibleDrivers,
+  createDriver,
+  updateDriverStatus,
+  getTripCompletion,
+} from "../controllers/driverController.js";
 
-const router = express.Router();
+const router = Router();
 
-// Get all drivers with optional search / filter
-router.get("/", async (req, res) => {
-  try {
-    const { status, search } = req.query;
-    const where = {};
+// Eligible and trip completion routes (Driver-Dispatcher branch)
+router.get("/eligible", getEligibleDrivers);
+router.get("/:id/trip-completion", getTripCompletion);
 
-    if (status) {
-      where.status = status;
-    }
-    if (search) {
-      where.OR = [
-        { fullName: { contains: search } },
-        { licenseNumber: { contains: search } },
-        { contactNumber: { contains: search } }
-      ];
-    }
+// List, create, and status update routes (Driver-Dispatcher branch)
+router.get("/", getDrivers);
+router.post("/", createDriver);
+router.patch("/:id/status", updateDriverStatus);
 
-    const drivers = await prisma.driver.findMany({
-      where,
-      orderBy: { createdAt: "desc" }
-    });
-    res.json(drivers);
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch drivers", details: error.message });
-  }
-});
-
-// Get a single driver
+// Get single driver (HEAD branch)
 router.get("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
@@ -47,42 +36,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Create a driver
-router.post("/", async (req, res) => {
-  try {
-    const { fullName, licenseNumber, licenseCategory, licenseExpiryDate, contactNumber, safetyScore, status } = req.body;
-
-    if (!fullName || !licenseNumber || !licenseCategory || !licenseExpiryDate) {
-      return res.status(400).json({ error: "Missing required driver fields" });
-    }
-
-    // Check if license number already exists
-    const existing = await prisma.driver.findUnique({
-      where: { licenseNumber }
-    });
-    if (existing) {
-      return res.status(400).json({ error: "License number must be unique" });
-    }
-
-    const newDriver = await prisma.driver.create({
-      data: {
-        fullName,
-        licenseNumber,
-        licenseCategory,
-        licenseExpiryDate: new Date(licenseExpiryDate),
-        contactNumber: contactNumber || "",
-        safetyScore: safetyScore !== undefined ? parseFloat(safetyScore) : 100,
-        status: status || "AVAILABLE"
-      }
-    });
-
-    res.status(201).json(newDriver);
-  } catch (error) {
-    res.status(500).json({ error: "Failed to create driver", details: error.message });
-  }
-});
-
-// Update a driver
+// Update driver (HEAD branch)
 router.put("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
@@ -90,7 +44,6 @@ router.put("/:id", async (req, res) => {
 
     const { fullName, licenseNumber, licenseCategory, licenseExpiryDate, contactNumber, safetyScore, status } = req.body;
 
-    // Check unique license number if updated
     if (licenseNumber) {
       const existing = await prisma.driver.findUnique({
         where: { licenseNumber }
@@ -120,13 +73,12 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// Delete a driver
+// Delete driver (HEAD branch)
 router.delete("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     if (isNaN(id)) return res.status(400).json({ error: "Invalid driver ID" });
 
-    // Check if driver has active/assigned trips
     const assignedTrips = await prisma.trip.findFirst({
       where: {
         driverId: id,
