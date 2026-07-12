@@ -43,7 +43,94 @@
    ============================================================ */
 
 :root {
-  /* Background layers */
+  /* BACKGROUND LAYERS - LIGHT (ODOO) */
+  --bg-base: #f7f9ff;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f4f9;
+  --bg-input: #f8fafc;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.4);
+
+  /* SIDEBAR THEME - LIGHT (ODOO DEEP PURPLE) */
+  --sidebar-bg: #57344f;
+  --sidebar-text: #ffffff;
+  --sidebar-text-muted: rgba(255, 255, 255, 0.6);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.15);
+  --sidebar-active-border: #017e84; /* Odoo Teal */
+
+  /* BRAND ACCENT - LIGHT (ODOO DEEP PURPLE & TEAL) */
+  --accent: #57344f;
+  --accent-light: #875a7b;
+  --accent-dark: #3f2238;
+  --accent-muted: rgba(87, 52, 79, 0.05);
+
+  /* TEXT - LIGHT */
+  --text-primary: #181c20;
+  --text-secondary: #4e444a;
+  --text-muted: #80747a;
+  --text-on-accent: #ffffff;
+
+  /* STATUS BADGE COLORS - LIGHT PILL STYLE */
+  --status-available-bg: rgba(34, 197, 94, 0.1);
+  --status-available-text: #166534;
+  --status-available-border: rgba(34, 197, 94, 0.2);
+
+  --status-ontrip-bg: rgba(59, 130, 246, 0.1);
+  --status-ontrip-text: #1e40af;
+  --status-ontrip-border: rgba(59, 130, 246, 0.2);
+
+  --status-dispatched-bg: rgba(59, 130, 246, 0.1);
+  --status-dispatched-text: #1e40af;
+  --status-dispatched-border: rgba(59, 130, 246, 0.2);
+
+  --status-offduty-bg: rgba(113, 113, 122, 0.1);
+  --status-offduty-text: #3f3f46;
+  --status-offduty-border: rgba(113, 113, 122, 0.2);
+
+  --status-draft-bg: rgba(113, 113, 122, 0.1);
+  --status-draft-text: #3f3f46;
+  --status-draft-border: rgba(113, 113, 122, 0.2);
+
+  --status-suspended-bg: rgba(239, 68, 68, 0.1);
+  --status-suspended-text: #991b1b;
+  --status-suspended-border: rgba(239, 68, 68, 0.2);
+  
+  --status-cancelled-bg: rgba(239, 68, 68, 0.1);
+  --status-cancelled-text: #991b1b;
+  --status-cancelled-border: rgba(239, 68, 68, 0.2);
+
+  --status-completed-bg: rgba(16, 185, 129, 0.1);
+  --status-completed-text: #065f46;
+  --status-completed-border: rgba(16, 185, 129, 0.2);
+
+  /* BORDERS - LIGHT */
+  --border: #e2e8f0;
+  --border-focus: var(--accent);
+
+  /* ERROR - LIGHT */
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --error-border: rgba(239, 68, 68, 0.2);
+  --error-text: #991b1b;
+
+  /* SAFETY SCORE COLORS - LIGHT */
+  --safety-high: #166534;
+  --safety-mid: #9a3412;
+  --safety-low: #991b1b;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-accent: 0 0 0 2px rgba(87, 52, 79, 0.15);
+
+  /* Spacing & Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --sidebar-width: 240px;
+}
+
+.dark {
+  /* BACKGROUND LAYERS - DARK */
   --bg-base: #0d0d12;
   --bg-surface: #121217;
   --bg-card: #121217;
@@ -51,26 +138,26 @@
   --bg-input: #1a1a24;
   --bg-modal-overlay: rgba(0, 0, 0, 0.75);
 
-  /* Sidebar Theme */
+  /* SIDEBAR THEME - DARK (AMBER HIGH LIGHT) */
   --sidebar-bg: #111116;
   --sidebar-text: #ffffff;
   --sidebar-text-muted: rgba(255, 255, 255, 0.6);
   --sidebar-active-bg: rgba(255, 255, 255, 0.05);
   --sidebar-active-border: #f59e0b; /* Amber/gold */
 
-  /* Brand accent */
+  /* BRAND ACCENT - DARK (AMBER) */
   --accent: #f59e0b;
   --accent-light: #fbbf24;
   --accent-dark: #d97706;
   --accent-muted: rgba(245, 158, 11, 0.1);
 
-  /* Text */
+  /* TEXT - DARK */
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
   --text-on-accent: #000000;
 
-  /* Status badge colors - dark pill style */
+  /* STATUS BADGE COLORS - DARK PILL STYLE */
   --status-available-bg: rgba(34, 197, 94, 0.1);
   --status-available-text: #4ade80;
   --status-available-border: rgba(34, 197, 94, 0.2);
@@ -103,16 +190,15 @@
   --status-completed-text: #34d399;
   --status-completed-border: rgba(16, 185, 129, 0.2);
 
-  /* Borders */
+  /* BORDERS - DARK */
   --border: #272733;
-  --border-focus: var(--accent);
 
-  /* Error */
+  /* ERROR - DARK */
   --error-bg: rgba(239, 68, 68, 0.1);
   --error-border: rgba(239, 68, 68, 0.2);
   --error-text: #f87171;
 
-  /* Safety score colors */
+  /* SAFETY SCORE COLORS - DARK */
   --safety-high: #4ade80;
   --safety-mid: #fbbf24;
   --safety-low: #f87171;
@@ -121,116 +207,8 @@
   --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
   --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
   --shadow-accent: 0 0 0 2px rgba(245, 158, 11, 0.2);
-
-  /* Spacing & Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --sidebar-width: 240px;
 }
 
-/* ---- Base Reset ---- */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body, #root {
-  height: 100%;
-  font-family: 'Inter', system-ui, sans-serif;
-}
-/* ============================================================
-   TransitOps — Global Design System
-   Light theme with purple sidebar and teal accents
-   ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-@import 'tailwindcss';
-
-:root {
-  /* Background layers */
-  --bg-base: #f4f6f8;
-  --bg-surface: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f9fafb;
-  --bg-input: #ffffff;
-  --bg-modal-overlay: rgba(0, 0, 0, 0.4);
-
-  /* Sidebar Theme */
-  --sidebar-bg: #56334a;
-  --sidebar-text: #ffffff;
-  --sidebar-text-muted: rgba(255,255,255,0.7);
-  --sidebar-active-bg: rgba(255,255,255,0.1);
-  --sidebar-active-border: #4ee1ce; /* Cyan/Teal border on active tab */
-
-  /* Brand accent (Teal for buttons and highlights) */
-  --accent: #118b82;
-  --accent-light: #14a499;
-  --accent-dark: #0d7068;
-  --accent-muted: rgba(17, 139, 130, 0.1);
-
-  /* Text */
-  --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-on-accent: #ffffff;
-
-  /* Status badge colors - pill style based on reference */
-  --status-available-bg: #e6f6ec;
-  --status-available-text: #22c55e;
-  --status-available-border: #d1fae5;
-
-  --status-ontrip-bg: #eff6ff;
-  --status-ontrip-text: #3b82f6;
-  --status-ontrip-border: #dbeafe;
-
-  --status-dispatched-bg: #eff6ff;
-  --status-dispatched-text: #3b82f6;
-  --status-dispatched-border: #dbeafe;
-
-  --status-offduty-bg: #f3f4f6;
-  --status-offduty-text: #6b7280;
-  --status-offduty-border: #e5e7eb;
-
-  --status-draft-bg: #f3f4f6;
-  --status-draft-text: #6b7280;
-  --status-draft-border: #e5e7eb;
-
-  --status-suspended-bg: #fff7ed;
-  --status-suspended-text: #f97316;
-  --status-suspended-border: #ffedd5;
-  
-  /* e.g. MAINTENANCE status in the screenshot is orange/yellowish */
-  --status-cancelled-bg: #fef2f2;
-  --status-cancelled-text: #ef4444;
-  --status-cancelled-border: #fee2e2;
-
-  --status-completed-bg: #e6f6ec;
-  --status-completed-text: #22c55e;
-  --status-completed-border: #d1fae5;
-
-  /* Borders */
-  --border: #e2e8f0;
-  --border-focus: var(--accent);
-
-  /* Error */
-  --error-bg: #fef2f2;
-  --error-border: #fca5a5;
-  --error-text: #ef4444;
-
-  /* Safety score colors */
-  --safety-high: #22c55e;
-  --safety-mid: #f59e0b;
-  --safety-low: #ef4444;
-
-  /* Shadows */
-  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-accent: 0 0 0 2px rgba(17, 139, 130, 0.3);
-
-  /* Spacing & Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --sidebar-width: 240px; /* Slightly wider */
-}
 
 /* ---- Base Reset ---- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

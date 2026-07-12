@@ -18,7 +18,9 @@ import {
   Check,
   Activity,
   AlertTriangle,
-  X
+  X,
+  Sun,
+  Moon
 } from "lucide-react";
 import useAuthStore from "../../stores/useAuthStore";
 import toast from "react-hot-toast";
@@ -77,6 +79,66 @@ const DashboardPage = ({ tab = "dashboard" }) => {
   const [isTypeOpen, setIsTypeOpen] = useState(false);
   const [isStatusOpen, setIsStatusOpen] = useState(false);
   const [isRegionOpen, setIsRegionOpen] = useState(false);
+
+  // Theme Toggler Hook
+  const [darkMode, setDarkMode] = useState(() => {
+    return document.documentElement.classList.contains("dark") || localStorage.getItem("theme") === "dark";
+  });
+
+  const toggleDarkMode = () => {
+    const isDark = !darkMode;
+    setDarkMode(isDark);
+    if (isDark) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  };
+
+  useEffect(() => {
+    const localTheme = localStorage.getItem("theme");
+    if (localTheme === "dark" || (!localTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+      setDarkMode(true);
+    } else {
+      document.documentElement.classList.remove("dark");
+      setDarkMode(false);
+    }
+  }, []);
+
+  // RBAC Access Control
+  const allowedTabs = useMemo(() => {
+    const role = user?.role;
+    if (!role || role === 'ADMIN') {
+      return ['dashboard', 'fleet', 'drivers', 'trips', 'safety', 'maintenance', 'fuel', 'analytics', 'settings'];
+    }
+    switch (role) {
+      case 'FLEET_MANAGER':
+        return ['dashboard', 'fleet', 'maintenance', 'analytics', 'settings'];
+      case 'DRIVER':
+        return ['dashboard', 'trips', 'settings'];
+      case 'SAFETY_OFFICER':
+        return ['dashboard', 'drivers', 'safety', 'settings'];
+      case 'FINANCIAL_ANALYST':
+        return ['dashboard', 'fuel', 'analytics', 'settings'];
+      default:
+        return ['dashboard'];
+    }
+  }, [user]);
+
+  // Prevent unauthorized page access
+  useEffect(() => {
+    if (!allowedTabs.includes(activeTab)) {
+      setActiveTab(allowedTabs[0] || 'dashboard');
+    }
+  }, [activeTab, allowedTabs]);
+
+  const visibleNavItems = useMemo(() => {
+    return navItems.filter(item => allowedTabs.includes(item.id));
+  }, [allowedTabs]);
+
 
   // Create Trip Modal State
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -199,23 +261,23 @@ const DashboardPage = ({ tab = "dashboard" }) => {
   }, [stats]);
 
   return (
-    <div className="min-h-screen bg-[#0d0d12] text-zinc-150 font-sans flex overflow-hidden">
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans flex overflow-hidden">
       {/* ── Left Sidebar ── */}
-      <aside className="w-[240px] bg-[#111116] border-r border-zinc-800 flex flex-col justify-between flex-shrink-0 z-30">
+      <aside className="w-[240px] bg-[var(--sidebar-bg)] border-r border-[var(--border)] flex flex-col justify-between flex-shrink-0 z-30">
         <div>
           {/* Logo / Brand */}
-          <div className="h-16 flex items-center gap-3 px-6 border-b border-zinc-800/60">
+          <div className="h-16 flex items-center gap-3 px-6 border-b border-white/10">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
               <Truck size={18} className="text-white" strokeWidth={2.5} />
             </div>
-            <span className="text-lg font-bold tracking-tight text-white bg-clip-text bg-gradient-to-r from-white to-zinc-400">
+            <span className="text-lg font-bold tracking-tight text-white">
               TransitOps
             </span>
           </div>
 
           {/* Navigation Links */}
           <nav className="p-4 space-y-1">
-            {navItems.map((item) => {
+            {visibleNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
@@ -224,21 +286,21 @@ const DashboardPage = ({ tab = "dashboard" }) => {
                   onClick={() => {
                     navigate("/" + item.id);
                   }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-medium transition-all duration-200 group relative ${
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold transition-all duration-200 group relative ${
                     isActive
-                      ? "text-amber-400 border border-amber-500/70 bg-amber-500/[0.04] shadow-[inset_0_0_8px_rgba(245,158,11,0.05)]"
-                      : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40 border border-transparent"
+                      ? "text-white bg-white/15 border-l-4 border-[var(--sidebar-active-border)] pl-3.5 shadow-sm"
+                      : "text-white/70 hover:text-white hover:bg-white/10 border-l-4 border-transparent"
                   }`}
                 >
                   <Icon
                     size={18}
                     className={`transition-colors duration-200 ${
-                      isActive ? "text-amber-400" : "text-zinc-400 group-hover:text-zinc-200"
+                      isActive ? "text-white" : "text-white/60 group-hover:text-white"
                     }`}
                   />
                   {item.label}
                   {isActive && (
-                    <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
+                    <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-[var(--sidebar-active-border)] shadow-[0_0_8px_var(--sidebar-active-border)]" />
                   )}
                 </button>
               );
@@ -247,19 +309,19 @@ const DashboardPage = ({ tab = "dashboard" }) => {
         </div>
 
         {/* Sidebar Footer / User Info */}
-        <div className="p-4 border-t border-zinc-800/60 flex items-center justify-between">
+        <div className="p-4 border-t border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center border border-zinc-700 text-xs font-semibold text-zinc-300">
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center border border-white/20 text-xs font-semibold text-white">
               {userInitials}
             </div>
             <div className="flex flex-col">
-              <span className="text-xs font-semibold text-zinc-200 leading-none">{displayName}</span>
-              <span className="text-[10px] text-zinc-500 mt-0.5">{user?.role || "Fleet Manager"}</span>
+              <span className="text-xs font-semibold text-white leading-none">{displayName}</span>
+              <span className="text-[10px] text-white/60 mt-0.5">{user?.role ? user.role.replace('_', ' ') : "Fleet Manager"}</span>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="p-1.5 rounded-lg text-zinc-500 hover:text-red-400 hover:bg-red-500/5 transition-all"
+            className="p-1.5 rounded-lg text-white/50 hover:text-red-400 hover:bg-red-500/10 transition-all"
             title="Log Out"
           >
             <LogOut size={16} />
@@ -268,19 +330,19 @@ const DashboardPage = ({ tab = "dashboard" }) => {
       </aside>
 
       {/* ── Main Content Wrapper ── */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto relative bg-[#0a0a0f]">
+      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto relative bg-[var(--bg-base)]">
         
         {/* ── Top Header ── */}
-        <header className="h-16 border-b border-zinc-800/60 bg-[#0d0d12]/90 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20">
+        <header className="h-16 border-b border-[var(--border)] bg-[var(--bg-surface)] backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20 shadow-sm">
           {/* Search Box */}
           <div className="relative w-80">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-450" />
             <input
               type="text"
               placeholder="Search trips, vehicles, drivers..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 pl-10 pr-4 rounded-lg bg-zinc-900 border border-zinc-800 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all"
+              className="w-full h-9 pl-10 pr-4 rounded-lg bg-[var(--bg-input)] border border-[var(--border)] text-sm text-[var(--text-primary)] placeholder-zinc-500 focus:outline-none focus:border-amber-500/60"
             />
             {searchQuery && (
               <button
@@ -297,25 +359,34 @@ const DashboardPage = ({ tab = "dashboard" }) => {
             {/* Create Trip Trigger Button */}
             <button
               onClick={() => setIsCreateModalOpen(true)}
-              className="h-9 px-3.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-black text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg shadow-amber-500/10"
+              className="h-9 px-3.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-light)] text-[var(--text-on-accent)] text-xs font-bold flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
             >
               <Plus size={15} strokeWidth={2.5} />
               Create Trip
             </button>
 
+            {/* Theme Toggle Button */}
+            <button 
+              onClick={toggleDarkMode}
+              className="w-9 h-9 rounded-lg bg-[var(--bg-input)] border border-[var(--border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all hover:bg-zinc-800/10 cursor-pointer no-print"
+              title="Toggle Theme"
+            >
+              {darkMode ? <Sun size={16} className="text-amber-500" /> : <Moon size={16} />}
+            </button>
+
             {/* Notification Badge */}
-            <button className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-zinc-200 transition-all hover:bg-zinc-800/40 relative">
+            <button className="w-9 h-9 rounded-lg bg-[var(--bg-input)] border border-[var(--border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all hover:bg-zinc-800/10 relative">
               <Bell size={16} />
               <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]" />
             </button>
 
-            <div className="w-px h-6 bg-zinc-800" />
+            <div className="w-px h-6 bg-[var(--border)]" />
 
             {/* Profile Dropdown Trigger */}
             <div className="relative" ref={profileRef}>
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-zinc-800/40 transition-all text-left"
+                className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-zinc-800/10 transition-all text-left"
               >
                 {/* Pill Button styled like mockup */}
                 <div className="flex items-center gap-2 border border-blue-500/50 bg-blue-500/5 rounded-full pl-3.5 pr-2 py-1 text-xs text-blue-400 font-semibold transition-all hover:border-blue-400">
@@ -329,23 +400,23 @@ const DashboardPage = ({ tab = "dashboard" }) => {
 
               {/* Profile Menu Dropdown */}
               {isProfileOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-zinc-900 border border-zinc-800 rounded-xl shadow-xl py-1 z-50 animate-scale-in">
-                  <div className="px-4 py-2.5 border-b border-zinc-800/60">
+                <div className="absolute right-0 mt-2 w-56 bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl shadow-xl py-1 z-50 animate-scale-in text-[var(--text-primary)]">
+                  <div className="px-4 py-2.5 border-b border-[var(--border)]">
                     <p className="text-xs text-zinc-400 font-medium">Logged in as</p>
-                    <p className="text-sm text-white font-bold leading-tight mt-0.5">{displayName}</p>
+                    <p className="text-sm font-bold leading-tight mt-0.5">{displayName}</p>
                     <p className="text-[11px] text-zinc-500 mt-0.5">{user?.email || "fleet@transitops.com"}</p>
                   </div>
                   <div className="p-1">
                     <button
                       onClick={() => navigate("/dashboard")}
-                      className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-300 hover:bg-zinc-800/60 flex items-center gap-2"
+                      className="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--bg-card-hover)] flex items-center gap-2"
                     >
                       <LayoutDashboard size={14} />
                       Dashboard Home
                     </button>
                     <button
                       onClick={handleLogout}
-                      className="w-full text-left px-3 py-2 rounded-lg text-xs text-red-400 hover:bg-red-500/5 flex items-center gap-2 mt-1"
+                      className="w-full text-left px-3 py-2 rounded-lg text-xs text-red-500 hover:bg-red-500/5 flex items-center gap-2 mt-1"
                     >
                       <LogOut size={14} />
                       Logout Session
@@ -356,6 +427,7 @@ const DashboardPage = ({ tab = "dashboard" }) => {
             </div>
           </div>
         </header>
+
 
         {/* ── Tabs Content Switcher ── */}
         {activeTab === "dashboard" ? (

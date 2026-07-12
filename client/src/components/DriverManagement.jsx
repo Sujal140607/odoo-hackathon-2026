@@ -123,22 +123,22 @@ const DriverManagement = ({ onError, onSuccess }) => {
   const getStatusBadgeClass = (status) => {
     switch (status) {
       case 'AVAILABLE':
-        return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
       case 'ON_TRIP':
-        return 'bg-blue-50 text-blue-700 border border-blue-200';
+        return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
       case 'OFF_DUTY':
-        return 'bg-zinc-100 text-zinc-700 border border-zinc-200';
+        return 'bg-zinc-800 text-zinc-400 border-zinc-700';
       case 'SUSPENDED':
-        return 'bg-rose-50 text-rose-700 border border-rose-200';
+        return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
       default:
-        return 'bg-zinc-100 text-zinc-700 border border-zinc-200';
+        return 'bg-zinc-850 text-zinc-400 border-zinc-750';
     }
   };
 
   const getScoreBadgeClass = (score) => {
-    if (score >= 90) return 'text-emerald-700 bg-emerald-50 border-emerald-200';
-    if (score >= 75) return 'text-amber-700 bg-amber-50 border-amber-200';
-    return 'text-rose-700 bg-rose-50 border-rose-200';
+    if (score >= 90) return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
+    if (score >= 75) return 'text-amber-400 bg-amber-500/10 border-amber-500/20';
+    return 'text-rose-400 bg-rose-500/10 border-rose-500/20';
   };
 
   return (
@@ -146,12 +146,12 @@ const DriverManagement = ({ onError, onSuccess }) => {
       {/* Header section */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950">Driver Directory</h1>
-          <p className="text-zinc-500 text-sm mt-0.5">Manage profiles, license certifications, and compliance logs.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-white">Driver Directory</h1>
+          <p className="text-zinc-400 text-sm mt-0.5">Manage profiles, license certifications, and compliance logs.</p>
         </div>
         <button
           onClick={handleOpenCreate}
-          className="flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-light transition-all text-white font-semibold rounded-lg text-sm shadow-md shadow-primary/10"
+          className="flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 transition-all text-black font-bold rounded-lg text-sm shadow-md shadow-amber-500/10"
         >
           <UserPlus size={16} />
           Register Driver
@@ -159,23 +159,23 @@ const DriverManagement = ({ onError, onSuccess }) => {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white border border-zinc-200 rounded-xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm">
+      <div className="bg-[#121217] border border-zinc-850 rounded-xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm">
         <div className="relative w-full md:w-80">
-          <Search size={18} className="absolute left-3 top-3 text-zinc-400" />
+          <Search size={18} className="absolute left-3.5 top-3 text-zinc-500" />
           <input
             type="text"
             placeholder="Search by name, license number..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-zinc-50 border border-zinc-250 rounded-lg text-sm text-zinc-800 placeholder-zinc-450 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            className="w-full pl-10 pr-4 py-2.5 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-all"
           />
         </div>
         <div className="flex items-center gap-2.5 w-full md:w-auto justify-end">
-          <label className="text-zinc-500 text-xs font-bold uppercase tracking-wider">Status:</label>
+          <label className="text-zinc-400 text-xs font-bold uppercase tracking-wider">Status:</label>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-zinc-50 border border-zinc-250 text-zinc-800 text-sm rounded-lg py-2.5 px-3 focus:outline-none focus:border-primary"
+            className="bg-zinc-900 border border-zinc-800 text-zinc-200 text-sm rounded-lg py-2.5 px-3 focus:outline-none focus:border-amber-500/60 cursor-pointer"
           >
             <option value="">All Statuses</option>
             <option value="AVAILABLE">Available</option>
@@ -187,16 +187,16 @@ const DriverManagement = ({ onError, onSuccess }) => {
       </div>
 
       {/* Table section */}
-      <div className="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-[#121217] border border-zinc-850 rounded-xl overflow-hidden shadow-sm">
         {loading ? (
-          <div className="py-20 text-center text-zinc-400">Loading driver records...</div>
+          <div className="py-20 text-center text-zinc-500">Loading driver records...</div>
         ) : drivers.length === 0 ? (
-          <div className="py-20 text-center text-zinc-400">No driver records found matching your filters.</div>
+          <div className="py-20 text-center text-zinc-500">No driver records found matching your filters.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50/50 text-zinc-500 text-xs font-bold uppercase tracking-wider">
+                <tr className="border-b border-zinc-800 bg-zinc-900/50 text-zinc-400 text-xs font-bold uppercase tracking-wider">
                   <th className="py-4 px-6">Driver Info</th>
                   <th className="py-4 px-6">License Details</th>
                   <th className="py-4 px-6">Expiry</th>
@@ -205,23 +205,23 @@ const DriverManagement = ({ onError, onSuccess }) => {
                   <th className="py-4 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-150">
+              <tbody className="divide-y divide-zinc-850">
                 {drivers.map((driver) => {
                   const expiryDate = new Date(driver.licenseExpiryDate);
                   const isExpired = expiryDate < new Date();
                   return (
-                    <tr key={driver.id} className="hover:bg-zinc-50/50 transition-colors group">
+                    <tr key={driver.id} className="hover:bg-zinc-800/10 transition-colors group">
                       <td className="py-4 px-6">
-                        <div className="font-semibold text-zinc-950">{driver.fullName}</div>
+                        <div className="font-semibold text-white">{driver.fullName}</div>
                         <div className="text-zinc-500 text-xs mt-0.5">{driver.contactNumber || 'No contact info'}</div>
                       </td>
                       <td className="py-4 px-6">
-                        <div className="text-zinc-700 text-sm font-mono">{driver.licenseNumber}</div>
+                        <div className="text-zinc-300 text-sm font-mono">{driver.licenseNumber}</div>
                         <div className="text-zinc-500 text-xs mt-0.5">Cat: {driver.licenseCategory}</div>
                       </td>
                       <td className="py-4 px-6">
-                        <span className={`text-sm flex items-center gap-1.5 ${isExpired ? 'text-rose-600 font-semibold' : 'text-zinc-700'}`}>
-                          {isExpired && <AlertCircle size={14} />}
+                        <span className={`text-sm flex items-center gap-1.5 ${isExpired ? 'text-rose-450 font-semibold animate-pulse' : 'text-zinc-300'}`}>
+                          {isExpired && <AlertCircle size={14} className="text-rose-500" />}
                           {expiryDate.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
                         </span>
                       </td>
@@ -240,14 +240,14 @@ const DriverManagement = ({ onError, onSuccess }) => {
                         <div className="flex justify-end gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
                           <button
                             onClick={() => handleOpenEdit(driver)}
-                            className="p-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-650 hover:text-zinc-950 rounded-lg transition-colors border border-zinc-200"
+                            className="p-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-lg transition-colors border border-zinc-700"
                             title="Edit Driver"
                           >
                             <Edit2 size={14} />
                           </button>
                           <button
                             onClick={() => handleDelete(driver.id)}
-                            className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-700 rounded-lg transition-colors border border-rose-200"
+                            className="p-1.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-400 hover:text-rose-300 rounded-lg transition-colors border border-rose-900/50"
                             title="Delete Driver"
                           >
                             <Trash2 size={14} />
@@ -265,74 +265,74 @@ const DriverManagement = ({ onError, onSuccess }) => {
 
       {/* Create / Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white border border-zinc-200 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
-            <h3 className="text-lg font-bold text-zinc-950 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-[#121217] border border-zinc-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
+            <h3 className="text-lg font-bold text-white mb-4">
               {editingDriver ? 'Edit Driver Profile' : 'Register New Driver'}
             </h3>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">Full Name</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">Full Name</label>
                   <input
                     type="text"
                     required
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60"
                     placeholder="John Doe"
                   />
                 </div>
                 
                 <div>
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">License Number</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">License Number</label>
                   <input
                     type="text"
                     required
                     value={formData.licenseNumber}
                     onChange={(e) => setFormData({ ...formData, licenseNumber: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary font-mono"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60 font-mono"
                     placeholder="DL-XXXXXXXXXXXX"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">License Category</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">License Category</label>
                   <input
                     type="text"
                     required
                     value={formData.licenseCategory}
                     onChange={(e) => setFormData({ ...formData, licenseCategory: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60"
                     placeholder="LMV / HMV"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">License Expiry Date</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">License Expiry Date</label>
                   <input
                     type="date"
                     required
                     value={formData.licenseExpiryDate}
                     onChange={(e) => setFormData({ ...formData, licenseExpiryDate: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">Contact Number</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">Contact Number</label>
                   <input
                     type="text"
                     value={formData.contactNumber}
                     onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60"
                     placeholder="+91 XXXXX XXXXX"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">Safety Score (%)</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">Safety Score (%)</label>
                   <input
                     type="number"
                     min="0"
@@ -340,16 +340,16 @@ const DriverManagement = ({ onError, onSuccess }) => {
                     step="0.1"
                     value={formData.safetyScore}
                     onChange={(e) => setFormData({ ...formData, safetyScore: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-zinc-600 text-xs font-bold uppercase mb-1.5">Status</label>
+                  <label className="block text-zinc-400 text-xs font-bold uppercase mb-1.5">Status</label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3.5 py-2.5 text-sm text-zinc-800 focus:outline-none focus:border-primary"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/60 cursor-pointer"
                   >
                     <option value="AVAILABLE">Available</option>
                     <option value="ON_TRIP">On Trip</option>
@@ -359,17 +359,17 @@ const DriverManagement = ({ onError, onSuccess }) => {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-zinc-200">
+              <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-zinc-200 text-zinc-650 hover:text-zinc-950 rounded-lg text-sm font-semibold transition-colors"
+                  className="px-4 py-2 border border-zinc-800 text-zinc-400 hover:text-white rounded-lg text-sm font-semibold transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary hover:bg-primary-light text-white font-bold rounded-lg text-sm transition-colors shadow-sm"
+                  className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-black font-bold rounded-lg text-sm transition-colors shadow-sm cursor-pointer"
                 >
                   {editingDriver ? 'Save Changes' : 'Register'}
                 </button>
