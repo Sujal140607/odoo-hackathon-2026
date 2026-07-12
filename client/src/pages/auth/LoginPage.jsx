@@ -70,13 +70,13 @@ const LoginPage = () => {
 
   return (
     <AuthLayout
-      heading="Welcome back"
-      description="Sign in to your account to continue"
+      heading="Transitops"
+      description="Operations Hub Login"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         {/* Email */}
         <Input
-          label="Email"
+          label="Email Address"
           type="email"
           placeholder="name@company.com"
           autoComplete="email"
@@ -91,7 +91,7 @@ const LoginPage = () => {
         {/* Password */}
         <PasswordInput
           label="Password"
-          placeholder="Enter your password"
+          placeholder="••••••••"
           autoComplete="current-password"
           required
           disabled={isLoading}
@@ -103,20 +103,20 @@ const LoginPage = () => {
 
         {/* Remember Me & Forgot Password */}
         <div
-          className="flex items-center justify-center gap-8  stagger-item animate-fade-in-up"
+          className="flex items-center justify-between stagger-item animate-fade-in-up"
           style={{ animationDelay: "240ms" }}
         >
           <Checkbox
-            label="Remember me"
+            label="Stay logged in for 30 days"
             id="rememberMe"
             disabled={isLoading}
             {...register("rememberMe")}
           />
           <Link
             to="/forgot-password"
-            className="text-[13px] text-primary-500 hover:text-primary-600 font-semibold transition-colors duration-200 hover:underline underline-offset-2"
+            className="text-[12px] text-teal-600 hover:text-teal-700 font-bold transition-colors duration-200 hover:underline"
           >
-            Forgot password?
+            Forgot Password?
           </Link>
         </div>
 
@@ -144,17 +144,17 @@ const LoginPage = () => {
         <div className="stagger-item animate-fade-in-up" style={{ animationDelay: "300ms" }}>
           <button
             type="submit"
-            className="btn-auth"
+            className="w-full h-11 bg-primary hover:bg-primary-light text-white font-bold rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] cursor-pointer animate-fade-in"
             disabled={isLoading}
             aria-busy={isLoading}
           >
             {isLoading ? (
               <>
-                <svg className="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                 </svg>
-                <span className="animate-pulse-slow">Signing in...</span>
+                <span className="animate-pulse">Signing in...</span>
               </>
             ) : (
               <>
@@ -166,15 +166,35 @@ const LoginPage = () => {
         </div>
       </form>
 
+      {/* Divider */}
+      <div className="relative my-6 stagger-item animate-fade-in-up" style={{ animationDelay: "330ms" }}>
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-[var(--border)]"></div>
+        </div>
+        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">
+          <span className="bg-[var(--bg-surface)] px-3">Enterprise SSO</span>
+        </div>
+      </div>
+
+      {/* SSO Option */}
+      <div className="stagger-item animate-fade-in-up" style={{ animationDelay: "360ms" }}>
+        <button 
+          type="button" 
+          className="w-full h-11 border border-[var(--border)] bg-[var(--bg-input)] hover:bg-[var(--bg-card-hover)] text-[var(--text-primary)] font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+        >
+          Continue with Microsoft Azure
+        </button>
+      </div>
+
       {/* Register Link */}
-      <div className="mt-8 text-center stagger-item animate-fade-in-up" style={{ animationDelay: "360ms" }}>
-        <p className="text-[14px] text-secondary-500">
-          Don&apos;t have an account?{" "}
+      <div className="mt-8 text-center stagger-item animate-fade-in-up" style={{ animationDelay: "390ms" }}>
+        <p className="text-[14px] text-[var(--text-secondary)]">
+          Don&apos;t have an account yet?{" "}
           <Link
             to="/register"
-            className="text-primary-500 hover:text-primary-600 font-semibold transition-colors duration-200 hover:underline underline-offset-2"
+            className="text-teal-600 hover:text-teal-700 font-bold transition-colors duration-200 hover:underline"
           >
-            Create account
+            Request Access
           </Link>
         </p>
       </div>

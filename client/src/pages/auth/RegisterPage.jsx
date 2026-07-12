@@ -94,15 +94,15 @@ const RegisterPage = () => {
 
   return (
     <AuthLayout
-      heading="Create an account"
-      description="Get started with TransitOps in seconds"
+      heading="Create Account"
+      description="Start your 14-day free trial. No credit card required."
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         {/* Full Name */}
         <Input
           label="Full Name"
           type="text"
-          placeholder="John Doe"
+          placeholder="Enter your full name"
           autoComplete="name"
           required
           disabled={isLoading}
@@ -114,7 +114,7 @@ const RegisterPage = () => {
 
         {/* Email */}
         <Input
-          label="Email"
+          label="Work Email"
           type="email"
           placeholder="name@company.com"
           autoComplete="email"
@@ -133,7 +133,7 @@ const RegisterPage = () => {
         >
           <PasswordInput
             label="Password"
-            placeholder="Create a strong password"
+            placeholder="At least 8 characters"
             autoComplete="new-password"
             required
             disabled={isLoading}
@@ -149,7 +149,7 @@ const RegisterPage = () => {
         {/* Confirm Password */}
         <PasswordInput
           label="Confirm Password"
-          placeholder="Confirm your password"
+          placeholder="At least 8 characters"
           autoComplete="new-password"
           required
           disabled={isLoading}
@@ -166,39 +166,44 @@ const RegisterPage = () => {
           style={{ animationDelay: "360ms" }}
         >
           <label className="text-[13px] font-semibold text-secondary-800 tracking-wide uppercase">
-            Role
+            Operational Role
           </label>
           <div className="relative">
             <button
               type="button"
               onClick={() => setIsRoleOpen(!isRoleOpen)}
               disabled={isLoading}
-              className={`input-auth w-full text-left flex items-center justify-between cursor-pointer focus:outline-none ${
-                errors.role ? "input-error" : isRoleOpen ? "input-focus" : ""
-              }`}
+              className="w-full h-11 px-4 bg-[var(--bg-input)] border border-[var(--border)] rounded-lg text-sm text-[var(--text-primary)] flex items-center justify-between hover:border-zinc-400 focus:outline-none transition-all cursor-pointer font-medium"
             >
-              <div className="flex items-center gap-3">
-                {(() => {
-                  const CurrentIcon = roles.find((r) => r.value === selectedRole)?.icon || User;
-                  return <CurrentIcon size={18} className="text-primary-500" />;
-                })()}
-                <span className="text-secondary-800 font-medium">
-                  {roles.find((r) => r.value === selectedRole)?.label || "Select Role"}
-                </span>
+              <div className="flex items-center gap-2.5">
+                {selectedRole ? (
+                  <>
+                    {(() => {
+                      const current = roles.find((r) => r.value === selectedRole);
+                      if (current) {
+                        const Icon = current.icon;
+                        return (
+                          <>
+                            <Icon size={16} className="text-[var(--accent)]" />
+                            <span>{current.label}</span>
+                          </>
+                        );
+                      }
+                      return null;
+                    })()}
+                  </>
+                ) : (
+                  <span className="text-zinc-400">Select your role</span>
+                )}
               </div>
-              <ChevronDown
-                size={18}
-                className={`text-secondary-400 transition-transform duration-200 ${
-                  isRoleOpen ? "rotate-180 text-primary-500" : ""
-                }`}
-              />
+              <ChevronDown size={16} className="text-zinc-500" />
             </button>
 
             {/* Hidden Input for React Hook Form integration */}
             <input type="hidden" {...register("role")} />
 
             {isRoleOpen && (
-              <div className="absolute z-50 mt-1.5 w-full bg-white border border-secondary-200 rounded-xl shadow-xl overflow-hidden animate-scale-in py-1">
+              <div className="absolute z-50 mt-1.5 w-full bg-[var(--bg-surface)] border border-[var(--border)] rounded-xl shadow-xl overflow-hidden py-1">
                 {roles.map((role) => {
                   const RoleIcon = role.icon;
                   const isSelected = selectedRole === role.value;
@@ -210,24 +215,24 @@ const RegisterPage = () => {
                         setValue("role", role.value, { shouldValidate: true });
                         setIsRoleOpen(false);
                       }}
-                      className={`w-full text-left px-4 py-2.5 flex items-center justify-between transition-colors duration-150 hover:bg-secondary-50 ${
-                        isSelected ? "bg-primary-50/50" : ""
+                      className={`w-full text-left px-4 py-2.5 flex items-center justify-between transition-colors duration-150 hover:bg-[var(--bg-card-hover)] ${
+                        isSelected ? "bg-amber-500/10 text-[var(--accent)] font-semibold" : "text-[var(--text-primary)]"
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`p-1.5 rounded-lg ${isSelected ? "bg-primary-100 text-primary-600" : "bg-secondary-100 text-secondary-500"}`}>
+                        <div className={`p-1.5 rounded-lg ${isSelected ? "bg-amber-500/20 text-white" : "bg-[var(--bg-input)] text-zinc-450"}`}>
                           <RoleIcon size={16} />
                         </div>
                         <div className="flex flex-col">
-                          <span className={`text-[13.5px] font-semibold ${isSelected ? "text-primary-700" : "text-secondary-800"}`}>
+                          <span className={`text-[13.5px] font-semibold ${isSelected ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}>
                             {role.label}
                           </span>
-                          <span className="text-[11px] text-secondary-500 font-normal leading-none mt-0.5">
+                          <span className="text-[11px] text-zinc-500 font-normal leading-none mt-0.5">
                             {role.desc}
                           </span>
                         </div>
                       </div>
-                      {isSelected && <Check size={16} className="text-primary-500 flex-shrink-0" />}
+                      {isSelected && <Check size={16} className="text-[var(--accent)] flex-shrink-0" />}
                     </button>
                   );
                 })}
@@ -235,11 +240,7 @@ const RegisterPage = () => {
             )}
           </div>
           {errors.role && (
-            <p className="text-xs text-danger flex items-center gap-1.5 animate-fade-in" role="alert">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="flex-shrink-0">
-                <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M7 4v3.5M7 9.5h.01" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-              </svg>
+            <p className="text-xs text-rose-500 flex items-center gap-1.5 animate-fade-in" role="alert">
               {errors.role.message}
             </p>
           )}
@@ -266,20 +267,20 @@ const RegisterPage = () => {
         )}
 
         {/* Submit Button */}
-        <div className="stagger-item animate-fade-in-up" style={{ animationDelay: "420ms" }}>
+        <div className="stagger-item animate-fade-in-up" style={{ animationDelay: "390ms" }}>
           <button
             type="submit"
-            className="btn-auth"
+            className="w-full h-11 bg-primary hover:bg-primary-light text-white font-bold rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98] cursor-pointer"
             disabled={isLoading}
             aria-busy={isLoading}
           >
             {isLoading ? (
               <>
-                <svg className="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                 </svg>
-                <span className="animate-pulse-slow">Creating account...</span>
+                <span className="animate-pulse">Creating account...</span>
               </>
             ) : (
               <>
@@ -291,15 +292,41 @@ const RegisterPage = () => {
         </div>
       </form>
 
+      {/* Divider */}
+      <div className="relative my-6 stagger-item animate-fade-in-up" style={{ animationDelay: "420ms" }}>
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-[var(--border)]"></div>
+        </div>
+        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">
+          <span className="bg-[var(--bg-surface)] px-3">Or Register With</span>
+        </div>
+      </div>
+
+      {/* Register With Buttons */}
+      <div className="grid grid-cols-2 gap-4 stagger-item animate-fade-in-up" style={{ animationDelay: "450ms" }}>
+        <button
+          type="button"
+          className="flex items-center justify-center gap-2 h-10 border border-[var(--border)] bg-[var(--bg-input)] hover:bg-[var(--bg-card-hover)] rounded-lg font-bold text-xs text-[var(--text-primary)] cursor-pointer"
+        >
+          Google
+        </button>
+        <button
+          type="button"
+          className="flex items-center justify-center gap-2 h-10 border border-[var(--border)] bg-[var(--bg-input)] hover:bg-[var(--bg-card-hover)] rounded-lg font-bold text-xs text-[var(--text-primary)] cursor-pointer"
+        >
+          SSO
+        </button>
+      </div>
+
       {/* Login Link */}
       <div className="mt-8 text-center stagger-item animate-fade-in-up" style={{ animationDelay: "480ms" }}>
-        <p className="text-[14px] text-secondary-500">
+        <p className="text-[14px] text-[var(--text-secondary)] font-medium">
           Already have an account?{" "}
           <Link
             to="/login"
-            className="text-primary-500 hover:text-primary-600 font-semibold transition-colors duration-200 hover:underline underline-offset-2"
+            className="text-teal-650 hover:text-teal-750 font-bold transition-colors duration-200 hover:underline"
           >
-            Sign in
+            Sign in to Transitops
           </Link>
         </p>
       </div>
