@@ -1,15 +1,14 @@
-import mongoose from "mongoose";
-import config from "./config.js";
+import { PrismaClient } from '@prisma/client';
 
-const connectDB = async () => {
-  try {
-    await mongoose.connect(config.mongoURI);
-    console.log("MongoDB Connected");
-  } catch (error) {
-    console.error("MongoDB Connection Failed");
-    console.error(error.message);
-    process.exit(1);
-  }
-};
+// Singleton pattern — prevents multiple PrismaClient instances during hot-reloads
+const globalForPrisma = globalThis;
 
-export default connectDB;
+const prisma = globalForPrisma.prisma ?? new PrismaClient({
+  log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+});
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.prisma = prisma;
+}
+
+export default prisma;
