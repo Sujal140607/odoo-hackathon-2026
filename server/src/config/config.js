@@ -15,11 +15,12 @@ requiredEnvVars.forEach((key) => {
 });
 
 const config = {
-  port: process.env.PORT,
+  port: process.env.PORT || 5000,
+  PORT: process.env.PORT || 5000,
   databaseURL: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   nodeEnv: process.env.NODE_ENV || "development",
 };
-
 
 export default config;
